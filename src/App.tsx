@@ -441,6 +441,7 @@ function App() {
   const [results, setResults] = useState<Result[]>([]);
   const [timeLeft, setTimeLeft] = useState(0);
   const [history, setHistory] = useState<GameHistory[]>(getHistory);
+  const [showHelp, setShowHelp] = useState(false);
 
   const [gameBurned, setGameBurned] = useState(false);
 
@@ -849,7 +850,8 @@ function App() {
    */
   if (screen === 'home') {
     return (
-      <div className="container">
+      <div className="app-shell home-shell">
+      <div className="container home-container">
         <div className="brand-icon">🔢</div>
 
         <h1>بازی عددسازی</h1>
@@ -859,6 +861,16 @@ function App() {
           <br />
           با کارت‌های عددی، هوش ریاضی خودت را به چالش بکش.
         </p>
+
+        <button
+          className="help-button"
+          type="button"
+          onClick={() => setShowHelp(true)}
+          aria-haspopup="dialog"
+          aria-expanded={showHelp}
+        >
+          راهنمای بازی
+        </button>
 
         <button
           className="text-button"
@@ -960,6 +972,88 @@ function App() {
         <div className="footer">
           طراحی و توسعه برای تمرین مهارت عددنویسی
         </div>
+      </div>
+
+      <aside className="developer-credit" aria-label="اطلاعات سازنده بازی">
+        <span className="developer-credit-label">طراح و توسعه‌دهنده</span>
+        <strong>سید مهدی مختاری فرد</strong>
+        <span>آموزگار مدرسه برکت شهر روداب</span>
+      </aside>
+
+      {showHelp && (
+        <div
+          className="help-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowHelp(false);
+          }}
+        >
+          <section
+            className="help-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="help-title"
+          >
+            <div className="help-dialog-header">
+              <h2 id="help-title">راهنمای بازی عددسازی</h2>
+              <button
+                className="help-close"
+                type="button"
+                onClick={() => setShowHelp(false)}
+                aria-label="بستن راهنما"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="help-content">
+              <section>
+                <h3>۱. انتخاب تنظیمات</h3>
+                <ul>
+                  <li><strong>حالت عادی:</strong> برای حل هر سؤال زمان بیشتری در اختیار دارید.</li>
+                  <li><strong>حالت مسابقه‌ای:</strong> زمان هر سؤال پایه است و در صورت پاسخ صحیح، زمان باقی‌مانده به سؤال بعد اضافه می‌شود.</li>
+                  <li><strong>تعداد سؤال:</strong> می‌توانید ۵، ۱۰، ۱۵ یا ۲۰ سؤال انتخاب کنید؛ گزینه بی‌نهایت تا زمان اولین پاسخ اشتباه یا پایان زمان ادامه دارد.</li>
+                  <li><strong>سطح آسان:</strong> ۳ کارت؛ <strong>متوسط:</strong> ۴ کارت؛ <strong>سخت:</strong> ۶ کارت. در حالت تصادفی، سطح هر سؤال جداگانه تعیین می‌شود.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3>۲. پاسخ دادن</h3>
+                <ul>
+                  <li>متن سؤال را بخوانید و کارت‌های عددی را به ترتیب انتخاب کنید تا عدد موردنظر ساخته شود.</li>
+                  <li>برای لغو انتخاب یک کارت، دوباره روی همان کارت بزنید.</li>
+                  <li>برای شروع دوباره انتخاب‌ها، گزینه «پاک کردن انتخاب‌ها» را بزنید.</li>
+                  <li>پس از انتخاب تعداد رقم خواسته‌شده، دکمه «ثبت پاسخ» را انتخاب کنید.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3>۳. زمان و بازخورد</h3>
+                <ul>
+                  <li>زمان باقی‌مانده بالای صفحه نمایش داده می‌شود.</li>
+                  <li>در صورت پاسخ اشتباه یا تمام شدن زمان، پاسخ صحیح نمایش داده می‌شود و در بازی‌های تعداددار، پس از ۵ ثانیه سؤال بعدی آغاز می‌شود.</li>
+                  <li>در حالت بی‌نهایت، پاسخ اشتباه یا پایان زمان باعث پایان بازی می‌شود.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3>۴. نتیجه و تاریخچه</h3>
+                <ul>
+                  <li>در پایان، تعداد پاسخ‌های صحیح و درصد موفقیت نمایش داده می‌شود.</li>
+                  <li>نتایج بازی‌ها در تاریخچه ذخیره می‌شوند. تاریخچه فقط در همین مرورگر و دستگاه در دسترس است.</li>
+                </ul>
+              </section>
+            </div>
+
+            <button
+              className="primary-button help-done"
+              type="button"
+              onClick={() => setShowHelp(false)}
+            >
+              متوجه شدم
+            </button>
+          </section>
+        </div>
+      )}
       </div>
     );
   }
@@ -1294,7 +1388,7 @@ function App() {
    */
   if (screen === 'history') {
     return (
-      <div className="container result-screen">
+      <div className="container result-screen history-screen">
         <div className="brand-icon">📊</div>
 
         <h1>تاریخچه بازی‌ها</h1>
